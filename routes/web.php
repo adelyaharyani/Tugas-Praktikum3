@@ -25,9 +25,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
     // Products - hanya admin & owner
-    Route::middleware(['role:admin,owner'])->group(function () {
-        Route::get('/products', [ProductController::class, 'index'])->name('products.index'); // daftar produk
-    });
+    Route::middleware(['auth', 'role:admin,owner'])->group(function () {
+    Route::resource('products', ProductController::class);
+});
+
 
     // Produk detail dengan parameter (ganjil/genap alert)
     Route::get('/product/{angka}', [ProductController::class, 'show'])->name('product.show');
